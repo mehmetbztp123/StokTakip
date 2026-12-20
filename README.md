@@ -1,0 +1,82 @@
+<p align="center"><img src="StokTakip.UI/Assets/logo_yatay_koyu.png" alt="StokTakip" width="420"></p>
+
+# Stok Takip Sistemi
+
+Nesne Tabanlı Programlama dersi dönem projesi. Küçük bir işletmenin ürün, kategori, tedarikçi ve stok giriş/çıkış hareketlerini takip eden, yapay zekâ destekli bir Windows masaüstü uygulaması.
+
+## Özellikler
+
+- **Gösterge paneli:** özet kartlar (toplam ürün, kritik stok, stok değeri, son 7 gün hareket), kategori dağılımı ve 14 günlük giriş/çıkış grafikleri, sipariş verilmesi gereken ürünler
+- **Modern arayüz:** DevExpress Fluent Design pencere, daraltılabilir sol menü, açılış ekranı, tema seçimi
+- **Ürün yönetimi:** ekleme, listeleme, güncelleme ve silme (CRUD), kritik stok seviyesindeki ürünlerin kırmızı renkle vurgulanması
+- **Kategori ve tedarikçi yönetimi:** doğrudan tablo üzerinde ekleme ve düzenleme, satır bazında doğrulama
+- **Stok hareketleri:** giriş/çıkış kaydı, yetersiz stok kontrolü, renkli hareket geçmişi
+- **Dışa aktarma:** listeleri Excel (.xlsx) ve PDF olarak kaydetme
+- **Yapay zekâ asistanı:** kritik stok analizi, sipariş önerisi ve stok verisi hakkında doğal dille soru-cevap (Ollama ile yerel model)
+- **Örnek veri:** 6 kategori, 6 tedarikçi, 36 ürün ve son 30 güne yayılmış stok hareketleri ilk açılışta otomatik eklenir
+
+## Kullanılan Teknolojiler
+
+| Alan | Teknoloji |
+|---|---|
+| Dil / Platform | C#, .NET 10, Windows Forms |
+| Geliştirme ortamı | Visual Studio 2026 |
+| Arayüz | DevExpress WinForms 26.2 (FluentDesignForm, AccordionControl, GridControl, ChartControl, LayoutControl, LookUpEdit, Fluent Splash Screen) |
+| Veritabanı | SQL Server LocalDB |
+| Veri erişimi | Entity Framework Core 10 |
+| Yapay zekâ | Ollama (yerel LLM), HttpClient ile REST API çağrısı |
+
+## Mimari
+
+Proje dört katmandan oluşur:
+
+```
+StokTakip.Entities    → Varlık sınıfları (Urun, Kategori, Tedarikci, StokHareketi...)
+StokTakip.DataAccess  → EF Core DbContext ve repository sınıfları
+StokTakip.Business    → İş kuralları, doğrulama, yapay zekâ servisleri
+StokTakip.UI          → DevExpress formları
+```
+
+### Kullanılan OOP kavramları
+
+| Kavram | Nerede |
+|---|---|
+| Soyut sınıf | `BaseEntity`, `StokHareketi`, `ServiceBase<T>`, `KayitListeFormu<T>`, `YuvarlakKart` |
+| Arayüz (interface) | `IEntity`, `IRepository<T>`, `IUrunRepository`, `IService<T>`, `IYapayZekaServisi` |
+| Kalıtım | `GirisHareketi`/`CikisHareketi` → `StokHareketi`, `UrunService` → `ServiceBase<Urun>`, `KategoriForm` → `KayitListeFormu<Kategori>`, `KpiKarti`/`BaslikBandi` → `YuvarlakKart` |
+| Çok biçimlilik | `StokHareketi.StokEtkisi`, `TurAdi`, `Uygula()` alt sınıflarda farklı davranır; servislerde `Dogrula()` override edilir |
+| Kapsülleme | `Urun.KritikStok` (negatif değer kabul etmez), hesaplanan `KritikSeviyede` ve `StokDegeri` özellikleri |
+| Generic yapılar | `IRepository<T>`, `EfRepository<T>`, `ServiceBase<T>`, `KayitListeFormu<T>` |
+| Koleksiyonlar | `List<T>`, `ICollection<T>`, `BindingList<T>` |
+| İstisna yönetimi | Özel `IsKuraliException` ve `YapayZekaException`, merkezi hata gösterimi (`Mesaj.Hata`) |
+
+## Veritabanı
+
+| Tablo | Açıklama | İlişki |
+|---|---|---|
+| Kategoriler | Ürün kategorileri | 1 kategori → N ürün |
+| Tedarikciler | Tedarikçi firmalar | 1 tedarikçi → N ürün (isteğe bağlı) |
+| Urunler | Ürün bilgileri ve stok miktarı | — |
+| StokHareketleri | Giriş/çıkış kayıtları (`HareketTuru` sütunu ile tek tabloda kalıtım) | 1 ürün → N hareket |
+
+Uygulama ilk açılışta veritabanını örnek verilerle birlikte otomatik oluşturur.
+
+## Kurulum ve Çalıştırma
+
+1. Gereksinimler: Visual Studio 2026 (.NET masaüstü geliştirme), DevExpress 26.2, SQL Server Express LocalDB
+2. Repoyu klonlayın ve `StokTakip.slnx` dosyasını açın.
+3. `StokTakip.UI/appsettings.example.json` dosyasını aynı klasöre `appsettings.json` adıyla kopyalayın.
+4. LocalDB'nin çalıştığından emin olun:
+   ```
+   sqllocaldb start MSSQLLocalDB
+   ```
+5. (Yapay zekâ için) [Ollama](https://ollama.com) kurun ve bir model indirin:
+   ```
+   ollama pull llama3.2
+   ```
+   Farklı bir model kullanacaksanız `appsettings.json` içindeki `Model` değerini değiştirin.
+6. `StokTakip.UI` projesini başlangıç projesi yapıp **F5** ile çalıştırın.
+
+## Yapay Zekâ Kullanımı Hakkında Not
+
+Uygulamanın yapay zekâ özelliği yerel bir Ollama modeli ile çalışır. Geliştirme sürecinde kod yazımında yapay zekâ araçlarından da yararlanılmıştır; bu durum proje raporunda belirtilmiştir.
