@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StokTakip.Entities/StokTakip.Entities.csproj" />
+  <Project Path="StokTakip.DataAccess/StokTakip.DataAccess.csproj" />
+  <Project Path="StokTakip.Business/StokTakip.Business.csproj" />
+  <Project Path="StokTakip.UI/StokTakip.UI.csproj" />
+</Solution>

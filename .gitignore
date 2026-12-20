@@ -1,0 +1,36 @@
+# Visual Studio / .NET derleme çıktıları
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.cache
+*.log
+TestResults/
+publish/
+*.nupkg
+
+# DevExpress
+*.licx.bak
+
+# Gizli bilgiler: bağlantı dizesi ve API anahtarları REPOYA YÜKLENMEZ
+# (örnek ayarlar appsettings.example.json dosyasındadır)
+**/appsettings.json
+**/appsettings.*.local.json
+*.env
+
+# Veritabanı dosyaları
+*.mdf
+*.ldf
+
+# Kurulum (setup) çıktıları
+Setup/Output/
+
+# Derleme çıktısı (hata ayıklama için)
+derleme*.txt
