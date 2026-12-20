@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>StokTakip</AssemblyName>
+    <RootNamespace>StokTakip.UI</RootNamespace>
+    <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- DevExpress sürümü bilgisayarda kurulu olanla (26.2) aynı olmalı -->
+    <PackageReference Include="DevExpress.Win.Design" Version="26.2.*" />
+    <PackageReference Include="DevExpress.Images" Version="26.2.*" />
+    <PackageReference Include="DevExpress.Win.Charts" Version="26.2.*" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\StokTakip.Business\StokTakip.Business.csproj" />
+    <ProjectReference Include="..\StokTakip.DataAccess\StokTakip.DataAccess.csproj" />
+    <ProjectReference Include="..\StokTakip.Entities\StokTakip.Entities.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
