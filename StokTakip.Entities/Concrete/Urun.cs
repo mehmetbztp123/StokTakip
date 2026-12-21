@@ -12,18 +12,24 @@ namespace StokTakip.Entities.Concrete
         public decimal BirimFiyat { get; set; }
 
         /// <summary>
-        /// Stok miktarı doğrudan değiştirilmez; yalnızca stok hareketleriyle güncellenir
-        /// (bkz. StokHareketi.Uygula ve StokHareketService). Arayüzde düzenlenemez.
+        /// Kapsülleme: stok miktarı dışarıdan doğrudan değiştirilemez (set erişimi internal).
+        /// Yalnızca stok hareketleri (StokHareketi.Uygula) aracılığıyla değişir; böylece
+        /// "stok = girişler - çıkışlar" kuralı her zaman korunur.
         /// </summary>
-        public int StokMiktari { get; set; }
+        public int StokMiktari { get; internal set; }
 
         /// <summary>
-        /// Kapsülleme örneği: kritik stok seviyesi negatif olamaz.
+        /// Kapsülleme: kritik stok seviyesi negatif olamaz; negatif değer verilirse hata fırlatılır.
         /// </summary>
         public int KritikStok
         {
             get => _kritikStok;
-            set => _kritikStok = value < 0 ? 0 : value;
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentOutOfRangeException(nameof(KritikStok), "Kritik stok seviyesi negatif olamaz.");
+                _kritikStok = value;
+            }
         }
 
         public int KategoriId { get; set; }
