@@ -145,7 +145,7 @@ namespace StokTakip.UI.Forms
             var secili = SeciliUrun();
             if (secili == null) { Mesaj.Uyari("Lütfen bir ürün seçin."); return; }
 
-            if (!Mesaj.Onay($"'{secili.Ad}' ürünü ve tüm stok hareketleri silinsin mi?")) return;
+            if (!Mesaj.Onay($"'{secili.Ad}' ürünü silinsin mi?")) return;
 
             try
             {

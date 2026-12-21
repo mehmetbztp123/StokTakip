@@ -1,5 +1,6 @@
 using StokTakip.Business.Abstract;
 using StokTakip.Business.Dto;
+using StokTakip.Business.Exceptions;
 using StokTakip.DataAccess.Abstract;
 using StokTakip.Entities.Concrete;
 
@@ -66,8 +67,18 @@ namespace StokTakip.Business.Concrete
             if (u.BirimFiyat < 0)
                 hatalar.Add("Birim fiyat negatif olamaz.");
 
-            if (u.KritikStok < 0)
-                hatalar.Add("Kritik stok seviyesi negatif olamaz.");
+            // Not: Kritik stok negatif olamaz kuralı Urun sınıfının içinde (kapsülleme) korunur.
+        }
+
+        /// <summary>
+        /// Stok hareketi olan ürün silinemez: hareket geçmişi (iz kaydı) korunur.
+        /// </summary>
+        protected override void SilmeKontrolu(Urun u)
+        {
+            int adet = _urunRepository.HareketSayisi(u.Id);
+            if (adet > 0)
+                throw new IsKuraliException(
+                    $"'{u.Ad}' ürününün {adet} stok hareketi var. Hareket geçmişi korunması gerektiği için bu ürün silinemez.");
         }
     }
 }

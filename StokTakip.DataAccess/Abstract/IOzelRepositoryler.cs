@@ -17,6 +17,7 @@ namespace StokTakip.DataAccess.Abstract
         List<Urun> DetayliListe();
         List<Urun> KritikStoktakiler();
         bool KodVarMi(string kod, int haricId);
+        int HareketSayisi(int urunId);
     }
 
     public interface IStokHareketRepository : IRepository<StokHareketi>

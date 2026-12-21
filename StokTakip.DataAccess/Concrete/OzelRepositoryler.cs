@@ -43,6 +43,9 @@ namespace StokTakip.DataAccess.Concrete
 
         public bool KodVarMi(string kod, int haricId) =>
             Tablo.Any(u => u.Kod == kod && u.Id != haricId);
+
+        public int HareketSayisi(int urunId) =>
+            Context.StokHareketleri.Count(h => h.UrunId == urunId);
     }
 
     public class StokHareketRepository : EfRepository<StokHareketi>, IStokHareketRepository
