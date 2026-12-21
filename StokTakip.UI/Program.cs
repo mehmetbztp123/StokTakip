@@ -2,6 +2,7 @@ using System.Globalization;
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraSplashScreen;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using StokTakip.DataAccess;
 using StokTakip.UI.Forms;
@@ -82,8 +83,23 @@ namespace StokTakip.UI
             try
             {
                 using var db = new StokTakipContext();
-                db.Database.EnsureCreated();     // Veritabanı yoksa tablolar + temel verilerle oluşturulur
-                OrnekVeriYukleyici.Yukle(db);    // Ek örnek veriler (yalnızca bir kez eklenir)
+
+                // Eski sürümde veritabanı EnsureCreated ile (Migration'sız) oluşturulmuştu.
+                // Böyle bir veritabanı varsa kullanıcıya sorup yeniden oluşturuyoruz.
+                if (db.Database.CanConnect() && !db.Database.GetAppliedMigrations().Any())
+                {
+                    SplashScreenManager.CloseForm(false);
+                    bool onay = XtraMessageBox.Show(
+                        "Veritabanı uygulamanın eski bir sürümüyle oluşturulmuş ve güncellenmesi gerekiyor.\n\n" +
+                        "Veritabanı silinip yeniden oluşturulacak ve örnek veriler yeniden yüklenecek. " +
+                        "Bu sırada eklediğiniz kayıtlar silinir.\n\nDevam edilsin mi?",
+                        "Veritabanı Güncellemesi", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
+                    if (!onay) return false;
+                    db.Database.EnsureDeleted();
+                }
+
+                db.Database.Migrate();           // Veritabanını oluşturur / bekleyen Migration'ları uygular
+                OrnekVeriYukleyici.Yukle(db);    // Veritabanı boşsa örnek verileri ekler
                 return true;
             }
             catch (Exception ex)

@@ -36,3 +36,6 @@ Setup/redist/*.msi
 
 # Derleme çıktısı (hata ayıklama için)
 derleme*.txt
+
+# Araç çıktıları
+Araclar/*.txt

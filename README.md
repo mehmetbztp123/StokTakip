@@ -24,7 +24,7 @@ Nesne Tabanlı Programlama dersi dönem projesi. Küçük bir işletmenin ürün
 | Geliştirme ortamı | Visual Studio 2026 |
 | Arayüz | DevExpress WinForms 26.2 (FluentDesignForm, AccordionControl, GridControl, ChartControl, LayoutControl, LookUpEdit, Fluent Splash Screen) |
 | Veritabanı | SQL Server LocalDB |
-| Veri erişimi | Entity Framework Core 10 |
+| Veri erişimi | Entity Framework Core 10 (Code-First, Migrations) |
 | Yapay zekâ | Ollama (yerel LLM), HttpClient ile REST API çağrısı |
 
 ## Mimari
@@ -46,7 +46,7 @@ StokTakip.UI          → DevExpress formları
 | Arayüz (interface) | `IEntity`, `IRepository<T>`, `IUrunRepository`, `IService<T>`, `IYapayZekaServisi` |
 | Kalıtım | `GirisHareketi`/`CikisHareketi` → `StokHareketi`, `UrunService` → `ServiceBase<Urun>`, `KategoriForm` → `KayitListeFormu<Kategori>`, `KpiKarti`/`BaslikBandi` → `YuvarlakKart` |
 | Çok biçimlilik | `StokHareketi.StokEtkisi`, `TurAdi`, `Uygula()` alt sınıflarda farklı davranır; servislerde `Dogrula()` override edilir |
-| Kapsülleme | `Urun.KritikStok` (negatif değer kabul etmez), hesaplanan `KritikSeviyede` ve `StokDegeri` özellikleri |
+| Kapsülleme | `Urun.StokMiktari` dışarıdan değiştirilemez (yalnızca stok hareketleriyle değişir), `Urun.KritikStok` negatif değerde hata fırlatır, hesaplanan `KritikSeviyede` ve `StokDegeri` özellikleri |
 | Generic yapılar | `IRepository<T>`, `EfRepository<T>`, `ServiceBase<T>`, `KayitListeFormu<T>` |
 | Koleksiyonlar | `List<T>`, `ICollection<T>`, `BindingList<T>` |
 | İstisna yönetimi | Özel `IsKuraliException` ve `YapayZekaException`, merkezi hata gösterimi (`Mesaj.Hata`) |
@@ -60,7 +60,11 @@ StokTakip.UI          → DevExpress formları
 | Urunler | Ürün bilgileri ve stok miktarı | — |
 | StokHareketleri | Giriş/çıkış kayıtları (`HareketTuru` sütunu ile tek tabloda kalıtım) | 1 ürün → N hareket |
 
-Uygulama ilk açılışta veritabanını örnek verilerle birlikte otomatik oluşturur.
+- Veritabanı şeması **EF Core Migrations** ile yönetilir (`StokTakip.DataAccess/Migrations`). Uygulama açılışta bekleyen Migration'ları otomatik uygular.
+- Veritabanı boşsa örnek veriler (6 kategori, 6 tedarikçi, 36 ürün ve son 30 günün hareketleri) eklenir. Her ürünün stoğu "açılış stoğu" girişi ve sonraki hareketlerle oluşur; yani **stok = girişler − çıkışlar** her zaman tutar.
+- Stok hareketleri silinemez ve düzenlenemez; hareketi olan ürün de silinemez (iz kaydı korunur).
+- Şemada değişiklik yapıldığında yeni Migration oluşturmak için: `Araclar\migration-olustur.bat YeniMigrationAdi`
+- Veritabanını sıfırlayıp örnek verilere dönmek için (ör. demo öncesi): `Araclar\veritabani-sifirla.bat`
 
 ## Kurulum ve Çalıştırma
 
