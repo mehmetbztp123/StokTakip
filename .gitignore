@@ -31,6 +31,8 @@ publish/
 
 # Kurulum (setup) çıktıları
 Setup/Output/
+Setup/yayin/
+Setup/redist/*.msi
 
 # Derleme çıktısı (hata ayıklama için)
 derleme*.txt

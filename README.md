@@ -11,6 +11,7 @@ Nesne Tabanlı Programlama dersi dönem projesi. Küçük bir işletmenin ürün
 - **Ürün yönetimi:** ekleme, listeleme, güncelleme ve silme (CRUD), kritik stok seviyesindeki ürünlerin kırmızı renkle vurgulanması
 - **Kategori ve tedarikçi yönetimi:** doğrudan tablo üzerinde ekleme ve düzenleme, satır bazında doğrulama
 - **Stok hareketleri:** giriş/çıkış kaydı, yetersiz stok kontrolü, renkli hareket geçmişi
+- **PDF raporları (DevExpress XtraReports):** Stok Durum Raporu, Kritik Stok / Sipariş Listesi ve Hareket Raporu; önizleme, yazdırma ve PDF olarak kaydetme
 - **Dışa aktarma:** listeleri Excel (.xlsx) ve PDF olarak kaydetme
 - **Yapay zekâ asistanı:** kritik stok analizi, sipariş önerisi ve stok verisi hakkında doğal dille soru-cevap (Ollama ile yerel model)
 - **Örnek veri:** 6 kategori, 6 tedarikçi, 36 ürün ve son 30 güne yayılmış stok hareketleri ilk açılışta otomatik eklenir
@@ -72,10 +73,20 @@ Uygulama ilk açılışta veritabanını örnek verilerle birlikte otomatik olu�
    ```
 5. (Yapay zekâ için) [Ollama](https://ollama.com) kurun ve bir model indirin:
    ```
-   ollama pull llama3.2
+   ollama pull qwen3:8b
    ```
+   Daha düşük donanımlı bilgisayarlarda `qwen3:4b` de kullanılabilir.
    Farklı bir model kullanacaksanız `appsettings.json` içindeki `Model` değerini değiştirin.
 6. `StokTakip.UI` projesini başlangıç projesi yapıp **F5** ile çalıştırın.
+
+## Kurulum Dosyası (Setup .exe) Oluşturma
+
+1. [Inno Setup 6](https://jrsoftware.org/isinfo.php) kurun (`winget install JRSoftware.InnoSetup`).
+2. (İsteğe bağlı) `SqlLocalDB.msi` dosyasını `Setup/redist` klasörüne koyun; böylece kurulum, LocalDB'si olmayan bilgisayarlara LocalDB'yi de kurar (ayrıntılar `Setup/redist/BENIOKU.txt`).
+3. `Setup/setup-olustur.bat` dosyasını çalıştırın.
+4. Kurulum dosyası `Setup/Output/StokTakip_Kurulum_1.0.0.exe` olarak oluşur.
+
+Kurulum dosyası .NET çalışma ortamını içerir; hedef bilgisayarda ayrıca .NET kurulumu gerekmez.
 
 ## Yapay Zekâ Kullanımı Hakkında Not
 

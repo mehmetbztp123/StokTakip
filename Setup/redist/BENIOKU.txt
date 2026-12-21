@@ -1,0 +1,10 @@
+﻿SQL Server LocalDB kurulum paketi (SqlLocalDB.msi) bu klasöre konursa,
+setup dosyası LocalDB'yi de içerir ve LocalDB'si olmayan bilgisayarlara otomatik kurar.
+
+Nasıl edinilir:
+1. SQL Server 2025 Express kurulum programını (SQL2025-SSEI-Expr.exe) çalıştırın.
+2. "Download Media" (Medya İndir) seçeneğini seçin.
+3. Paket olarak "LocalDB"yi seçin ve indirin.
+4. İnen SqlLocalDB.msi dosyasını bu klasöre kopyalayın.
+
+Dosya büyük olduğu için GitHub'a yüklenmez (.gitignore).
