@@ -16,6 +16,7 @@
     <PackageReference Include="DevExpress.Win.Design" Version="26.2.*" />
     <PackageReference Include="DevExpress.Images" Version="26.2.*" />
     <PackageReference Include="DevExpress.Win.Charts" Version="26.2.*" />
+    <PackageReference Include="DevExpress.Win.Reporting" Version="26.2.*" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.*" />
   </ItemGroup>
 

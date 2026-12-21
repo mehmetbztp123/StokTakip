@@ -5,6 +5,7 @@ using DevExpress.XtraBars.Navigation;
 using StokTakip.Business.Concrete;
 using StokTakip.DataAccess;
 using StokTakip.DataAccess.Concrete;
+using StokTakip.UI.Raporlar;
 using StokTakip.UI.Yardimcilar;
 
 namespace StokTakip.UI.Forms
@@ -81,22 +82,27 @@ namespace StokTakip.UI.Forms
             _menu.ShowFilterControl = ShowFilterControl.Never;
 
             var genel = Grup("Genel");
-            var panel = Oge(genel, "Gösterge Paneli", "business objects/bo_dashboard", () => EkranGoster(() => new GostergePaneliForm()));
+            var panel = Oge(genel, "Gösterge Paneli", "panel", () => EkranGoster(() => new GostergePaneliForm()));
 
             var tanimlar = Grup("Stok Tanımları");
-            Oge(tanimlar, "Ürünler", "business objects/bo_product", () => EkranGoster(() => new UrunListeForm()));
-            Oge(tanimlar, "Kategoriler", "business objects/bo_category", () => EkranGoster(() => new KategoriForm()));
-            Oge(tanimlar, "Tedarikçiler", "business objects/bo_vendor", () => EkranGoster(() => new TedarikciForm()));
+            Oge(tanimlar, "Ürünler", "urun", () => EkranGoster(() => new UrunListeForm()));
+            Oge(tanimlar, "Kategoriler", "kategori", () => EkranGoster(() => new KategoriForm()));
+            Oge(tanimlar, "Tedarikçiler", "tedarikci", () => EkranGoster(() => new TedarikciForm()));
 
             var hareketler = Grup("Stok Hareketleri");
-            Oge(hareketler, "Stok Girişi", "arrows/moveup", () => HareketAc(true), secilebilir: false);
-            Oge(hareketler, "Stok Çıkışı", "arrows/movedown", () => HareketAc(false), secilebilir: false);
-            Oge(hareketler, "Hareket Geçmişi", "business objects/bo_audit_changehistory", () => EkranGoster(() => new HareketGecmisiForm()));
+            Oge(hareketler, "Stok Girişi", "giris", () => HareketAc(true), secilebilir: false);
+            Oge(hareketler, "Stok Çıkışı", "cikis", () => HareketAc(false), secilebilir: false);
+            Oge(hareketler, "Hareket Geçmişi", "gecmis", () => EkranGoster(() => new HareketGecmisiForm()));
+
+            var raporlar = Grup("Raporlar (PDF)");
+            Oge(raporlar, "Stok Durum Raporu", "rapor", RaporGosterici.StokDurumu, secilebilir: false);
+            Oge(raporlar, "Kritik Stok Raporu", "rapor", RaporGosterici.KritikStok, secilebilir: false);
+            Oge(raporlar, "Hareket Raporu (30 gün)", "rapor", () => RaporGosterici.Hareketler(30), secilebilir: false);
 
             var yz = Grup("Yapay Zekâ");
-            Oge(yz, "Stok Asistanı", "business objects/bo_kpi", () => EkranGoster(() => new YapayZekaForm()));
+            Oge(yz, "Stok Asistanı", "asistan", () => EkranGoster(() => new YapayZekaForm()));
 
-            _menu.Elements.AddRange(new[] { genel, tanimlar, hareketler, yz });
+            _menu.Elements.AddRange(new[] { genel, tanimlar, hareketler, raporlar, yz });
             _menu.SelectedElement = _seciliOge = panel;
         }
 
