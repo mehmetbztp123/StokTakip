@@ -1,3 +1,4 @@
+using System.Text;
 using DevExpress.XtraEditors;
 using StokTakip.Business.Concrete;
 using StokTakip.Business.Dto;
@@ -34,6 +35,7 @@ namespace StokTakip.UI.Forms
             Size = new Size(950, 640);
             ArayuzuOlustur();
 
+            Load += async (s, e) => await DurumuGosterAsync();
             FormClosing += (s, e) => _iptal.Cancel();
             FormClosed += (s, e) => _iptal.Dispose();
         }
@@ -45,7 +47,7 @@ namespace StokTakip.UI.Forms
             _btnAnaliz.Text = "Stok Analizi ve Sipariş Önerisi";
             _btnAnaliz.Size = new Size(260, 38);
             _btnAnaliz.Location = new Point(10, 11);
-            _btnAnaliz.ImageOptions.SvgImage = Ikonlar.Getir("business objects/bo_kpi");
+            _btnAnaliz.ImageOptions.SvgImage = Ikonlar.Getir("asistan_beyaz");
             _btnAnaliz.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
             _btnAnaliz.Appearance.ForeColor = Color.White;
             _btnAnaliz.Appearance.Options.UseBackColor = true;
@@ -91,7 +93,7 @@ namespace StokTakip.UI.Forms
             _btnSor.Text = "Sor";
             _btnSor.Size = new Size(100, 30);
             _btnSor.Anchor = AnchorStyles.Right | AnchorStyles.Top;
-            _btnSor.ImageOptions.SvgImage = Ikonlar.Getir("actions/send");
+            _btnSor.ImageOptions.SvgImage = Ikonlar.Getir("gonder");
             _btnSor.Click += async (s, e) => await SoruSorAsync();
 
             alt.Resize += (s, e) =>
@@ -104,6 +106,17 @@ namespace StokTakip.UI.Forms
             Controls.Add(_memoYanit);
             Controls.Add(alt);
             Controls.Add(ust);
+        }
+
+        /// <summary>Ekran açılınca Ollama'nın ve modelin hazır olup olmadığını gösterir.</summary>
+        private async Task DurumuGosterAsync()
+        {
+            _lblDurum.Text = "Yapay zekâ servisi kontrol ediliyor...";
+            var (hazir, mesaj) = await _asistan.DurumKontrolAsync(_iptal.Token);
+            if (IsDisposed) return;
+
+            _lblDurum.Text = (hazir ? "● " : "○ ") + mesaj;
+            _lblDurum.Appearance.ForeColor = hazir ? Renkler.Zumrut : Renkler.Gul;
         }
 
         private static (List<UrunListeDto> urunler, List<HareketListeDto> hareketler) VeriGetir()
@@ -139,17 +152,34 @@ namespace StokTakip.UI.Forms
             }, baslik: $"SORU: {soru}");
         }
 
-        /// <summary>Yapay zekâ çağrısı sırasında arayüzü kilitler ve sonucu gösterir.</summary>
-        private async Task CalistirAsync(string bekleme, Func<Task<string>> islem, string? baslik = null)
+        /// <summary>
+        /// Yapay zekâ çağrısı sırasında arayüzü kilitler; cevap üretildikçe
+        /// parça parça ekrana yazılır (kullanıcı beklerken boş ekran görmez).
+        /// </summary>
+        private async Task CalistirAsync(string bekleme, Func<IAsyncEnumerable<string>> islem, string? baslik = null)
         {
             ButonlariAyarla(false);
-            _memoYanit.Text = bekleme;
+            _memoYanit.Text = bekleme + "\r\n(İlk cevap birkaç saniye ile birkaç dakika arasında sürebilir; cevap yazıldıkça burada görünecek.)";
+            string onEk = baslik != null ? baslik + "\r\n\r\n" : string.Empty;
+            var biriken = new StringBuilder();
+            var sonGuncelleme = DateTime.MinValue;
 
             try
             {
-                string yanit = await islem();
-                _memoYanit.Text = (baslik != null ? baslik + "\r\n\r\n" : string.Empty) +
-                                  yanit.Replace("\r\n", "\n").Replace("\n", "\r\n");
+                await foreach (var parca in islem())
+                {
+                    biriken.Append(parca);
+
+                    // Her parçada değil, en fazla saniyede ~10 kez ekranı güncelle (titremeyi önler)
+                    if ((DateTime.Now - sonGuncelleme).TotalMilliseconds > 100)
+                    {
+                        EkranaYaz(onEk + OllamaServisi.MetniTemizle(biriken.ToString()));
+                        sonGuncelleme = DateTime.Now;
+                    }
+                }
+
+                string sonuc = OllamaServisi.MetniTemizle(biriken.ToString());
+                EkranaYaz(onEk + (string.IsNullOrWhiteSpace(sonuc) ? "(Boş yanıt)" : sonuc));
                 _txtSoru.Text = string.Empty;
             }
             catch (OperationCanceledException)
@@ -168,6 +198,14 @@ namespace StokTakip.UI.Forms
             {
                 if (!IsDisposed) ButonlariAyarla(true);
             }
+        }
+
+        private void EkranaYaz(string metin)
+        {
+            if (IsDisposed) return;
+            _memoYanit.Text = metin.Replace("\r\n", "\n").Replace("\n", "\r\n");
+            _memoYanit.SelectionStart = _memoYanit.Text.Length;
+            _memoYanit.ScrollToCaret();
         }
 
         private void ButonlariAyarla(bool aktif)

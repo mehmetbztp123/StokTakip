@@ -24,9 +24,12 @@ namespace StokTakip.Business.YapayZeka
 
         public string SaglayiciAdi => _yz.SaglayiciAdi;
 
-        /// <summary>Kritik stokları ve son hareketleri analiz edip sipariş önerisi üretir.</summary>
-        public Task<string> StokAnaliziYapAsync(List<UrunListeDto> urunler, List<HareketListeDto> sonHareketler,
-                                                CancellationToken iptal = default)
+        public Task<(bool Hazir, string Mesaj)> DurumKontrolAsync(CancellationToken iptal = default) =>
+            _yz.DurumKontrolAsync(iptal);
+
+        /// <summary>Kritik stokları ve son hareketleri analiz edip sipariş önerisi üretir (akışlı).</summary>
+        public IAsyncEnumerable<string> StokAnaliziYapAsync(List<UrunListeDto> urunler, List<HareketListeDto> sonHareketler,
+                                                            CancellationToken iptal = default)
         {
             var sb = new StringBuilder();
             sb.AppendLine(SistemTalimati);
@@ -37,21 +40,23 @@ namespace StokTakip.Business.YapayZeka
             sb.AppendLine("2. Son hareketlere bakarak her biri için önerilen sipariş miktarını ve gerekçesini yaz.");
             sb.AppendLine("3. Stokta fazla bekleyen (çok yüksek stok) ürün varsa belirt.");
             sb.AppendLine("4. Sonunda 2-3 cümlelik genel bir değerlendirme yap.");
+            sb.AppendLine("Düz metin yaz; Markdown (**, #) kullanma.");
 
-            return _yz.SorAsync(sb.ToString(), iptal);
+            return _yz.AkisliSorAsync(sb.ToString(), iptal);
         }
 
-        /// <summary>Kullanıcının serbest sorusunu stok verisi bağlamıyla yanıtlar.</summary>
-        public Task<string> SoruSorAsync(string soru, List<UrunListeDto> urunler, List<HareketListeDto> sonHareketler,
-                                         CancellationToken iptal = default)
+        /// <summary>Kullanıcının serbest sorusunu stok verisi bağlamıyla yanıtlar (akışlı).</summary>
+        public IAsyncEnumerable<string> SoruSorAsync(string soru, List<UrunListeDto> urunler, List<HareketListeDto> sonHareketler,
+                                                     CancellationToken iptal = default)
         {
             var sb = new StringBuilder();
             sb.AppendLine(SistemTalimati);
             sb.AppendLine();
             sb.AppendLine(VeriBaglami(urunler, sonHareketler));
             sb.AppendLine($"KULLANICININ SORUSU: {soru}");
+            sb.AppendLine("Düz metin yaz; Markdown (**, #) kullanma.");
 
-            return _yz.SorAsync(sb.ToString(), iptal);
+            return _yz.AkisliSorAsync(sb.ToString(), iptal);
         }
 
         private static string VeriBaglami(List<UrunListeDto> urunler, List<HareketListeDto> hareketler)
