@@ -24,11 +24,11 @@ namespace StokTakip.UI.Forms
             _view.RowCellStyle += View_RowCellStyle;
 
             var arac = AracCubugu.Olustur();
-            AracCubugu.Buton(arac, "Stok Girişi", "arrows/moveup", (s, e) => HareketAc(true), birincil: true);
-            AracCubugu.Buton(arac, "Stok Çıkışı", "arrows/movedown", (s, e) => HareketAc(false));
-            AracCubugu.Buton(arac, "Yenile", "actions/refresh", (s, e) => Yukle());
-            AracCubugu.Buton(arac, "Excel", "export/exporttoxlsx", (s, e) => GridYardimcisi.DisaAktar(_grid, "StokHareketleri", pdf: false));
-            AracCubugu.Buton(arac, "PDF", "export/exporttopdf", (s, e) => GridYardimcisi.DisaAktar(_grid, "StokHareketleri", pdf: true));
+            AracCubugu.Buton(arac, "Stok Girişi", "giris_beyaz", (s, e) => HareketAc(true), birincil: true);
+            AracCubugu.Buton(arac, "Stok Çıkışı", "cikis", (s, e) => HareketAc(false));
+            AracCubugu.Buton(arac, "Yenile", "yenile", (s, e) => Yukle());
+            AracCubugu.Buton(arac, "Excel", "excel", (s, e) => GridYardimcisi.DisaAktar(_grid, "StokHareketleri", pdf: false));
+            AracCubugu.Buton(arac, "PDF", "pdf", (s, e) => GridYardimcisi.DisaAktar(_grid, "StokHareketleri", pdf: true));
 
             Controls.Add(_grid);
             Controls.Add(arac);

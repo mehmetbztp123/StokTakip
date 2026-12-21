@@ -86,7 +86,7 @@ namespace StokTakip.UI.Forms
             var alt = new PanelControl { Dock = DockStyle.Bottom, Height = 52 };
             var btnKaydet = new SimpleButton { Text = _giris ? "Girişi Kaydet" : "Çıkışı Kaydet", Size = new Size(130, 34) };
             var btnIptal = new SimpleButton { Text = "İptal", Size = new Size(110, 34), DialogResult = DialogResult.Cancel };
-            btnKaydet.ImageOptions.SvgImage = Ikonlar.Getir("save/save");
+            btnKaydet.ImageOptions.SvgImage = Ikonlar.Getir("kaydet_beyaz");
             btnKaydet.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Primary;
             btnKaydet.Appearance.ForeColor = Color.White;
             btnKaydet.Appearance.Options.UseBackColor = true;

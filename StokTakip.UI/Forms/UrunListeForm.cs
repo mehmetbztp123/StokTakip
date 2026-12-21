@@ -26,14 +26,14 @@ namespace StokTakip.UI.Forms
             _view.DoubleClick += (s, e) => SeciliyiDuzenle();
 
             var arac = AracCubugu.Olustur();
-            AracCubugu.Buton(arac, "Yeni Ürün", "actions/add", (s, e) => YeniUrun(), birincil: true);
-            AracCubugu.Buton(arac, "Düzenle", "actions/edit", (s, e) => SeciliyiDuzenle());
-            AracCubugu.Buton(arac, "Sil", "actions/delete", (s, e) => SeciliyiSil());
-            AracCubugu.Buton(arac, "Stok Girişi", "arrows/moveup", (s, e) => HareketAc(giris: true));
-            AracCubugu.Buton(arac, "Stok Çıkışı", "arrows/movedown", (s, e) => HareketAc(giris: false));
-            AracCubugu.Buton(arac, "Yenile", "actions/refresh", (s, e) => Yukle());
-            AracCubugu.Buton(arac, "Excel", "export/exporttoxlsx", (s, e) => GridYardimcisi.DisaAktar(_grid, "UrunListesi", pdf: false));
-            AracCubugu.Buton(arac, "PDF", "export/exporttopdf", (s, e) => GridYardimcisi.DisaAktar(_grid, "UrunListesi", pdf: true));
+            AracCubugu.Buton(arac, "Yeni Ürün", "ekle_beyaz", (s, e) => YeniUrun(), birincil: true);
+            AracCubugu.Buton(arac, "Düzenle", "duzenle", (s, e) => SeciliyiDuzenle());
+            AracCubugu.Buton(arac, "Sil", "sil", (s, e) => SeciliyiSil());
+            AracCubugu.Buton(arac, "Stok Girişi", "giris", (s, e) => HareketAc(giris: true));
+            AracCubugu.Buton(arac, "Stok Çıkışı", "cikis", (s, e) => HareketAc(giris: false));
+            AracCubugu.Buton(arac, "Yenile", "yenile", (s, e) => Yukle());
+            AracCubugu.Buton(arac, "Excel", "excel", (s, e) => GridYardimcisi.DisaAktar(_grid, "UrunListesi", pdf: false));
+            AracCubugu.Buton(arac, "PDF", "pdf", (s, e) => GridYardimcisi.DisaAktar(_grid, "UrunListesi", pdf: true));
 
             _grid.Padding = new Padding(10, 0, 10, 10);
             Controls.Add(_grid);

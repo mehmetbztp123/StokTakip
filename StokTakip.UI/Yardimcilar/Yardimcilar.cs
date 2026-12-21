@@ -19,7 +19,7 @@ namespace StokTakip.UI.Yardimcilar
     public static class UygulamaAyarlari
     {
         public static string OllamaAdres { get; set; } = "http://localhost:11434";
-        public static string OllamaModel { get; set; } = "llama3.2";
+        public static string OllamaModel { get; set; } = "qwen3:8b";
     }
 
     /// <summary>
@@ -111,10 +111,30 @@ namespace StokTakip.UI.Yardimcilar
     /// <summary>DevExpress'in hazır SVG ikon kütüphanesinden ikon getirir.</summary>
     public static class Ikonlar
     {
-        public static SvgImage? Getir(string yol)
+        private static readonly string IkonKlasoru = Path.Combine(AppContext.BaseDirectory, "Assets", "ikonlar");
+        private static readonly Dictionary<string, SvgImage?> Onbellek = new();
+
+        /// <summary>
+        /// Önce uygulamanın kendi ikonlarına (Assets/ikonlar/ad.svg) bakar; bulamazsa
+        /// DevExpress'in hazır ikon kütüphanesini dener. Ör: Getir("urun"), Getir("ekle_beyaz")
+        /// </summary>
+        public static SvgImage? Getir(string ad)
         {
-            try { return ImageResourceCache.Default.GetSvgImage($"svgimages/{yol}.svg"); }
-            catch { return null; }   // ikon bulunamazsa buton ikonsuz görünür, uygulama çalışmaya devam eder
+            if (Onbellek.TryGetValue(ad, out var hazir)) return hazir;
+
+            SvgImage? ikon = null;
+            try
+            {
+                string yol = Path.Combine(IkonKlasoru, ad + ".svg");
+                if (File.Exists(yol))
+                    ikon = SvgImage.FromFile(yol);
+                else
+                    ikon = ImageResourceCache.Default.GetSvgImage($"svgimages/{ad.ToLowerInvariant()}.svg");
+            }
+            catch { /* ikon bulunamazsa buton ikonsuz görünür, uygulama çalışmaya devam eder */ }
+
+            Onbellek[ad] = ikon;
+            return ikon;
         }
     }
 

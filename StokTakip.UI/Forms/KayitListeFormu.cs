@@ -36,9 +36,9 @@ namespace StokTakip.UI.Forms
             View.InvalidRowException += (s, e) => e.WindowCaption = "Geçersiz kayıt";
 
             var arac = AracCubugu.Olustur();
-            AracCubugu.Buton(arac, "Sil", "actions/delete", (s, e) => SeciliyiSil());
-            AracCubugu.Buton(arac, "Yenile", "actions/refresh", (s, e) => Yukle());
-            AracCubugu.Buton(arac, "Excel'e Aktar", "export/exporttoxlsx", (s, e) => GridYardimcisi.DisaAktar(Grid, Text, pdf: false));
+            AracCubugu.Buton(arac, "Sil", "sil", (s, e) => SeciliyiSil());
+            AracCubugu.Buton(arac, "Yenile", "yenile", (s, e) => Yukle());
+            AracCubugu.Buton(arac, "Excel'e Aktar", "excel", (s, e) => GridYardimcisi.DisaAktar(Grid, Text, pdf: false));
 
             Controls.Add(Grid);
             Controls.Add(arac);
