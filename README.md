@@ -92,6 +92,13 @@ StokTakip.UI          → DevExpress formları
 
 Kurulum dosyası .NET çalışma ortamını içerir; hedef bilgisayarda ayrıca .NET kurulumu gerekmez.
 
+## Proje Raporu
+
+- [StokTakip_Proje_Raporu.pdf](Rapor/StokTakip_Proje_Raporu.pdf) — YMH219 dönem projesi raporu (PDF)
+- [StokTakip_Proje_Raporu.docx](Rapor/StokTakip_Proje_Raporu.docx) — aynı raporun düzenlenebilir Word sürümü
+- [Rapor/ekranlar](Rapor/ekranlar) — uygulama ve kurulum ekran görüntüleri
+- [Rapor/pdf](Rapor/pdf) — uygulamanın ürettiği örnek PDF raporlar
+
 ## Yapay Zekâ Kullanımı Hakkında Not
 
 Uygulamanın yapay zekâ özelliği yerel bir Ollama modeli ile çalışır. Geliştirme sürecinde kod yazımında yapay zekâ araçlarından da yararlanılmıştır; bu durum proje raporunda belirtilmiştir.
