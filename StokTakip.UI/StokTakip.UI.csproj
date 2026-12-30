@@ -9,6 +9,7 @@
     <AssemblyName>StokTakip</AssemblyName>
     <RootNamespace>StokTakip.UI</RootNamespace>
     <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <ItemGroup>

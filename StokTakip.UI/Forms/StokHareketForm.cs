@@ -49,6 +49,9 @@ namespace StokTakip.UI.Forms
             _lkUrun.Properties.DataSource = _urunler;
             _lkUrun.Properties.DisplayMember = nameof(Urun.Ad);
             _lkUrun.Properties.ValueMember = nameof(Urun.Id);
+            // Açılır liste editörden geniş olsun; kod ve ad kesilmeden görünsün
+            _lkUrun.Properties.PopupFormMinSize = new Size(460, 0);
+            _lkUrun.Properties.BestFitMode = DevExpress.XtraEditors.Controls.BestFitMode.BestFitResizePopup;
             _lkUrun.Properties.Columns.Add(new LookUpColumnInfo(nameof(Urun.Kod), "Kod", 70));
             _lkUrun.Properties.Columns.Add(new LookUpColumnInfo(nameof(Urun.Ad), "Ürün", 200));
             _lkUrun.Properties.Columns.Add(new LookUpColumnInfo(nameof(Urun.StokMiktari), "Stok", 50));

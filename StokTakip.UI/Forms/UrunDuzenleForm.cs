@@ -36,7 +36,7 @@ namespace StokTakip.UI.Forms
                 : _servis.Getir(urunId!.Value) ?? throw new InvalidOperationException("Ürün bulunamadı.");
 
             Text = _yeniKayit ? "Yeni Ürün" : $"Ürün Düzenle - {_urun.Kod}";
-            Size = new Size(520, 480);
+            Size = new Size(560, 580);
             StartPosition = FormStartPosition.CenterParent;
             Icon = Gorseller.UygulamaIkonu ?? Icon;
             FormBorderStyle = FormBorderStyle.FixedDialog;

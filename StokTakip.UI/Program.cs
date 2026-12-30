@@ -39,7 +39,9 @@ namespace StokTakip.UI
                 RightFooter = "Veritabanı hazırlanıyor...",
                 LoadingIndicatorType = FluentLoadingIndicatorType.Dots
             };
-            acilis.LogoImageOptions.Image = Gorseller.IkonResmi;
+            // Logo küçük tutulur; büyük görsel başlık yazısının üstüne biniyordu
+            if (Gorseller.IkonResmi != null)
+                acilis.LogoImageOptions.Image = new Bitmap(Gorseller.IkonResmi, new Size(64, 64));
             SplashScreenManager.ShowFluentSplashScreen(acilis, parentForm: null, useFadeIn: true, useFadeOut: true);
 
             bool hazir = AyarlariYukle() && VeritabaniniHazirla();

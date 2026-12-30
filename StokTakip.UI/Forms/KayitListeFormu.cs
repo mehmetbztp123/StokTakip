@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
@@ -69,6 +69,14 @@ namespace StokTakip.UI.Forms
                     View.PopulateColumns();
 
                 GridYardimcisi.Gizle(View, nameof(BaseEntity.Id), nameof(BaseEntity.OlusturmaTarihi));
+
+                // Navigation özellikleri (ör. Kategori.Urunler listesi) tabloda sütun olarak gösterilmez
+                foreach (DevExpress.XtraGrid.Columns.GridColumn kolon in View.Columns)
+                {
+                    var tip = kolon.ColumnType;
+                    if (tip != typeof(string) && !tip.IsValueType)
+                        kolon.Visible = false;
+                }
                 KolonlariAyarla();
             }
             catch (Exception ex)
