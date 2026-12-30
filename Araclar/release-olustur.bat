@@ -19,6 +19,14 @@ if errorlevel 1 (
   goto son
 )
 
+echo Commit'ler GitHub'a gonderiliyor... >> %LOG%
+git push origin main >> %LOG% 2>&1
+if errorlevel 1 (
+  echo SONUC: PUSH_HATA >> %LOG%
+  echo git push basarisiz oldu, ayrintilar: %LOG%
+  goto son
+)
+
 if not exist "Setup\Output\StokTakip_Kurulum_%SURUM%.exe" (
   echo SONUC: EXE_YOK >> %LOG%
   echo Kurulum dosyasi bulunamadi. Once Setup\setup-olustur.bat calistirin.
