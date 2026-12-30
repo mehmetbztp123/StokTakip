@@ -88,7 +88,7 @@ StokTakip.UI          → DevExpress formları
 1. [Inno Setup 6](https://jrsoftware.org/isinfo.php) kurun (`winget install JRSoftware.InnoSetup`).
 2. (İsteğe bağlı) `SqlLocalDB.msi` dosyasını `Setup/redist` klasörüne koyun; böylece kurulum, LocalDB'si olmayan bilgisayarlara LocalDB'yi de kurar (ayrıntılar `Setup/redist/BENIOKU.txt`).
 3. `Setup/setup-olustur.bat` dosyasını çalıştırın.
-4. Kurulum dosyası `Setup/Output/StokTakip_Kurulum_1.0.0.exe` olarak oluşur.
+4. Kurulum dosyası `Setup/Output/StokTakip_Kurulum_1.0.1.exe` olarak oluşur.
 
 Kurulum dosyası .NET çalışma ortamını içerir; hedef bilgisayarda ayrıca .NET kurulumu gerekmez.
 

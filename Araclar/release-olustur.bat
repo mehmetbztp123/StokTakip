@@ -2,10 +2,11 @@
 chcp 65001 >nul
 REM ============================================================
 REM  GitHub Release olusturma (GitHub CLI ile)
-REM  Setup\Output\StokTakip_Kurulum_1.0.0.exe dosyasini v1.0.0
-REM  surumune ek olarak yukler. Cikti: Araclar\release-log.txt
+REM  Setup\Output\StokTakip_Kurulum_<SURUM>.exe dosyasini v<SURUM>
+REM  surumune ek olarak yukler. Surum asagidaki SURUM degiskenindedir. Cikti: Araclar\release-log.txt
 REM ============================================================
 cd /d "%~dp0.."
+set SURUM=1.0.1
 set LOG=Araclar\release-log.txt
 set GH=gh
 where gh >nul 2>&1 || set GH="%ProgramFiles%\GitHub CLI\gh.exe"
@@ -18,20 +19,20 @@ if errorlevel 1 (
   goto son
 )
 
-if not exist "Setup\Output\StokTakip_Kurulum_1.0.0.exe" (
+if not exist "Setup\Output\StokTakip_Kurulum_%SURUM%.exe" (
   echo SONUC: EXE_YOK >> %LOG%
   echo Kurulum dosyasi bulunamadi. Once Setup\setup-olustur.bat calistirin.
   goto son
 )
 
 echo Kurulum dosyasi yukleniyor (175 MB, birkac dakika surebilir)...
-%GH% release create v1.0.0 "Setup\Output\StokTakip_Kurulum_1.0.0.exe" --repo mehmetbztp123/StokTakip --target main --title "StokTakip v1.0.0" --notes-file Araclar\surum-notu.md >> %LOG% 2>&1
+%GH% release create v%SURUM% "Setup\Output\StokTakip_Kurulum_%SURUM%.exe" --repo mehmetbztp123/StokTakip --target main --title "StokTakip v%SURUM%" --notes-file Araclar\surum-notu-%SURUM%.md >> %LOG% 2>&1
 if errorlevel 1 (
   echo SONUC: HATA >> %LOG%
   echo HATA olustu, ayrintilar: %LOG%
 ) else (
   echo SONUC: BASARILI >> %LOG%
-  echo TAMAM: https://github.com/mehmetbztp123/StokTakip/releases/tag/v1.0.0
+  echo TAMAM: https://github.com/mehmetbztp123/StokTakip/releases/tag/v%SURUM%
 )
 :son
 timeout /t 8

@@ -5,7 +5,7 @@
 
 #define UygAdi        "StokTakip"
 #define UygTamAdi     "StokTakip - Envanter Yönetim Sistemi"
-#define UygSurum      "1.0.0"
+#define UygSurum      "1.0.1"
 #define UygYayinci    "mehmetbztp123"
 #define UygExe        "StokTakip.exe"
 #define YayinKlasoru  "yayin"

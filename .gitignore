@@ -39,3 +39,8 @@ derleme*.txt
 
 # Araç çıktıları
 Araclar/*.txt
+
+# Rapor calisma dosyalari
+Rapor/_to_delete/
+Rapor/ekranlar/*.txt
+Rapor/*.jpg

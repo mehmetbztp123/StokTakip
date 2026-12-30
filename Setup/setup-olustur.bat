@@ -3,7 +3,7 @@ chcp 65001 >nul
 REM ============================================================
 REM  StokTakip kurulum dosyasi (setup .exe) olusturma
 REM  1) Uygulamayi Release modunda yayimlar (.NET dahil)
-REM  2) Inno Setup ile Setup\Output\StokTakip_Kurulum_1.0.0.exe olusturur
+REM  2) Inno Setup ile Setup\Output\StokTakip_Kurulum_<surum>.exe olusturur
 REM ============================================================
 cd /d "%~dp0"
 
